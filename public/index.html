@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GrapesJS Sayfa Yöneticisi</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <i class="fa-solid fa-layer-group"></i>
+                <h1>Sayfa Yöneticisi</h1>
+            </div>
+            <button id="new-page-btn" class="btn btn-primary">
+                <i class="fa-solid fa-plus"></i> Yeni Sayfa Ekle
+            </button>
+        </header>
+
+        <!-- Pages List -->
+        <main class="main-content">
+            <div class="pages-grid" id="pages-list">
+                <!-- Sayfalar JS ile buraya yüklenecek -->
+                <div class="loading-state">Yükleniyor...</div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal for New Page -->
+    <div class="modal" id="new-page-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Yeni Sayfa Oluştur</h2>
+                <button class="close-modal"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="page-name">Sayfa Adı</label>
+                    <input type="text" id="page-name" placeholder="Örn: Hakkımızda">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline close-modal">İptal</button>
+                <button class="btn btn-primary" id="create-page-btn">Oluştur</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/main.js"></script>
+</body>
+</html>

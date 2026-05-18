@@ -1,0 +1,26 @@
+{
+  "name": "grapesjs-page-builder",
+  "version": "1.0.0",
+  "description": "GrapesJS tabanlı dinamik sayfa yönetim ve düzenleme sistemi",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "keywords": [
+    "grapesjs",
+    "page-builder",
+    "nodejs",
+    "express"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2",
+    "uuid": "^9.0.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.0"
+  }
+}

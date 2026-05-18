@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GrapesJS Editör</title>
+    <!-- GrapesJS Core CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/grapesjs/dist/css/grapes.min.css">
+    <!-- Custom CSS for Editor Page -->
+    <link rel="stylesheet" href="/css/style.css">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body, html {
+            height: 100%;
+            margin: 0;
+            overflow: hidden; /* GrapesJS panelinin taşmasını önler */
+        }
+        #gjs {
+            height: 100vh !important;
+            border: none;
+        }
+        /* Topbar stili */
+        .editor-topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #444;
+            color: white;
+            padding: 10px 20px;
+            font-family: 'Inter', sans-serif;
+            height: 50px;
+            box-sizing: border-box;
+        }
+        .editor-topbar h2 {
+            margin: 0;
+            font-size: 16px;
+            font-weight: 500;
+        }
+        .topbar-actions .btn {
+            padding: 5px 15px;
+            font-size: 14px;
+            margin-left: 10px;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    
+    <!-- Özel Üst Bar (Opsiyonel ama UX için iyi) -->
+    <div class="editor-topbar">
+        <div class="topbar-logo">
+            <h2><i class="fa-solid fa-pen-nib"></i> Sayfa Düzenleyici</h2>
+        </div>
+        <div class="topbar-actions">
+            <button id="btn-back" class="btn btn-outline" style="border-color: #fff; color: #fff;">
+                <i class="fa-solid fa-arrow-left"></i> Panoya Dön
+            </button>
+            <button id="btn-save" class="btn btn-primary">
+                <i class="fa-solid fa-save"></i> Değişiklikleri Kaydet
+            </button>
+        </div>
+    </div>
+
+    <!-- GrapesJS Ana Konteyner -->
+    <div id="gjs">
+        <h1>Hoş Geldiniz</h1>
+        <p>Sağdaki blok panelinden sürükle bırak yaparak sayfanızı tasarlayın.</p>
+    </div>
+
+    <!-- GrapesJS Core JS -->
+    <script src="https://unpkg.com/grapesjs"></script>
+    <!-- GrapesJS Temel Bloklar Eklentisi (Basic Blocks) -->
+    <script src="https://unpkg.com/grapesjs-blocks-basic"></script>
+    
+    <!-- Custom Editor Init Script -->
+    <script src="/js/editor.js"></script>
+</body>
+</html>
