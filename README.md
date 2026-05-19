@@ -1,56 +1,113 @@
-# GrapesJS Page Builder System
+# BlockWeb — Premium GrapesJS Visual Web Page Editor
 
-Bu proje, açık kaynaklı [GrapesJS](https://grapesjs.com/) sayfa oluşturma kütüphanesini kullanarak geliştirilmiş dinamik bir sayfa yönetim ve düzenleme sistemidir.
+BlockWeb, açık kaynaklı **GrapesJS** sayfa tasarım kütüphanesini ve **Tailwind CSS** ekosistemini temel alarak geliştirilmiş, son derece kararlı, zengin özelliklere sahip ve premium tasarımlı bir görsel web sayfası oluşturucu (page builder) ve yönetim sistemidir.
 
-Proje, hem hızlı test edilebilmesi için **Dosya Sistemi (JSON)** tabanlı çalışabilen hem de kolayca **MySQL**'e entegre edilebilen esnek bir Node.js (Express) backend yapısına sahiptir.
+Proje, backend olarak hafif ve esnek **Express.js (Node.js)** kullanırken, frontend tarafında tamamen özelleştirilmiş, modern ve göz alıcı bir karanlık mod (dark mode) tasarımı ve **Özel HTML/CSS Sağ Sidebar** mimarisi sunar.
 
-## Özellikler
-- **Modern Arayüz**: Glassmorphism ve şık tasarım.
-- **Sayfa Yönetimi**: Sayfaları listeleme, yeni sayfa oluşturma, mevcut sayfayı düzenleme ve silme.
-- **GrapesJS Entegrasyonu**: Özel `Storage Manager` ayarlarıyla otomatik kaydetme ve API'den veri yükleme.
-- **Esnek Veritabanı**: Varsayılan olarak `.json` dosyalarına kaydeder (veri tabanı kurulumuna gerek kalmadan anında test edilebilir). İstenildiğinde MySQL'e geçiş için gerekli kod ve şemalar hazır bulunmaktadır.
+---
 
-## Kurulum (Yerel Geliştirme)
+## 🌟 Öne Çıkan Özellikler
 
-Projeyi sisteminize sorunsuzca kurmak ve çalıştırmak için aşağıdaki adımları izleyin:
+### 1. Modern & Özelleştirilmiş Sağ Sidebar (Custom HTML Sidebar)
+GrapesJS'in karmaşık ve hata vermeye müsait absolute (mutlak) konumlandırma panelleri tamamen devre dışı bırakılmıştır. Yerine, **Flexbox** yerleşimi ile kararlı, akıcı ve göz alıcı cam efekti (glassmorphism) sunan 4 sekmeli özel sağ sidebar entegre edilmiştir:
+- 📦 **Tasarım Blokları (Blocks)**: Temel HTML yapı taşlarından modern Tailwind bileşenlerine kadar geniş sürükle-bırak kütüphanesi.
+- 🎨 **Stil Düzenleyici (Styles)**: Seçilen bileşenlerin boyut, renk, yazı tipi ve boşluk gibi tüm görsel özelliklerini ayarlayabileceğiniz gelişmiş panel.
+- ⚙️ **Bileşen Ayarları (Traits)**: ID, Class, Link hedefleri ve alternatif metinler gibi nitelikleri (attributes) düzenleme paneli.
+- ⛑️ **Katman Yöneticisi (Layers)**: Sayfa hiyerarşisini ağaç yapısı şeklinde görerek karmaşık katmanları kolayca yönetme imkanı.
 
-### Ön Gereksinimler
-- Node.js (v14 veya daha yeni bir sürüm önerilir)
-- Git
+### 2. Zengin Tailwind CSS Modern Blok Kütüphanesi
+Editör canvas'ı içine **Tailwind CSS v2** ve **Font Awesome v6** entegre edilmiştir. Bu sayede hiçbir kod yazmadan, sürükleyip bırakarak modern arayüzler tasarlayabilirsiniz. Hazır bloklar:
+- **Navigasyon (Header)**: Responsive, kurumsal ve yarı saydam üst menü barı.
+- **Giriş (Hero) Alanı**: Dikkat çekici degradeler, büyük başlıklar ve dual CTA butonları barındıran karşılama bölümü.
+- **Özellikler Grid (Features)**: İkonlu ve gölgeli, hover animasyonlu 3'lü kart sistemi.
+- **Müşteri Yorumları (Testimonials)**: Kullanıcı avatarları ve tırnak işaretleriyle bezenmiş şık geri bildirim kartları.
+- **Fiyat Kartları (Pricing)**: "En Popüler" etiketli, vurgulanmış sınırlara sahip esnek 3'lü fiyat listesi.
+- **İletişim Formu (Contact)**: Odaklanma animasyonlu modern inputlar ve şık gönder butonu içeren form yapısı.
+- **Eylem Çağrısı (CTA)**: Canlı mor/indigo degrade arka planlı, kullanıcıyı harekete geçirici devasa kutu.
+- **Alt Bilgi (Footer)**: Sosyal medya ikonları, dinamik link sütunları ve telif yazısı içeren kurumsal alt bilgi alanı.
 
-### Adımlar
+### 3. Profesyonel Üst Bar & Editör Kontrolleri
+- 🔄 **Undo / Redo (Geri & İleri Al)**: Hata yapmaktan korkmadan, dahili undo manager ile yaptığınız işlemleri tek tıkla geri veya ileri alabilirsiniz.
+- 📱 **Responsive Cihaz Görünümleri**: **Masaüstü**, **Tablet (768px)** ve **Mobil (320px)** ekran boyutlarına tek tıkla geçerek tasarımlarınızın uyumluluğunu test edebilirsiniz.
+- 👁️ **Gelişmiş Önizleme**: Tasarladığınız sayfayı modal içerisinde yalıtılmış bir `iframe` sandbox içinde, tüm responsive yetenekleri aktif olarak anında görüntüleyebilirsiniz.
+- 💻 **Zengin Kod Dışa Aktarma (Export)**:
+  - Sadece **HTML** kodunu görüntüleme.
+  - Sadece **CSS** kodunu görüntüleme.
+  - Google Fonts, Font Awesome ve Tailwind CDN bağlantılarının otomatik enjekte edildiği **Tam Standalone HTML** kodunu alma.
+  - **Tek Tıkla Kopyalama** ve `.html` uzantılı dosya olarak **İndirme** desteği.
 
-1. **Projeyi Klonlayın veya İndirin**
-   ```bash
-   git clone <repo-url>
-   cd grapesjs-page-builder
-   ```
+### 4. Maksimum Kararlılık & Otomatik Kayıt Sunucusu
+- Editördeki her sürükle-bırak hareketi veya stil değişikliği, Express API üzerinden otomatik olarak backend sunucusuna kaydedilir (Autosave).
+- Sayfalarınız varsayılan olarak `data/pages/` klasörü altında JSON formatında güvenli bir şekilde saklanır.
+- Yönetim paneli, **Toplam Sayfa** sayısını ve **Son Güncelleme** zamanını dinamik olarak hesaplar ve şık **Toast Bildirimleri** eşliğinde sayfaları listeler, ekler veya siler.
 
-2. **Bağımlılıkları Yükleyin**
-   ```bash
-   npm install
-   ```
+---
 
-3. **Sunucuyu Başlatın**
-   ```bash
-   npm start
-   ```
-   *Not: Geliştirme aşamasında değişikliklerin anında yansıması için `npm run dev` komutunu da kullanabilirsiniz.*
+## 📂 Proje Dizin Yapısı
 
-4. **Uygulamayı Açın**
-   Tarayıcınızda `http://localhost:3000` adresine giderek yönetim paneline erişebilirsiniz.
+```text
+BlockWeb/
+├── data/pages/        # Kayıtlı sayfaların JSON dosyaları (Otomatik oluşturulur)
+├── database/          # Veritabanı şemalarını içerir
+│   └── schema.sql     # MySQL tablo yapısı şeması
+├── public/            # Tarayıcıya sunulan statik dosyalar
+│   ├── css/
+│   │   ├── editor.css # Editör teması ve Sağ Sidebar stilleri
+│   │   └── style.css  # Yönetim Paneli (Dashboard) stilleri
+│   ├── js/
+│   │   ├── editor.js  # GrapesJS yapılandırması ve sekme yönetimi
+│   │   └── main.js    # Dashboard etkileşimleri ve API çağrıları
+│   ├── index.html     # Yönetim Paneli (Dashboard)
+│   └── editor.html    # Editör Arayüzü (Canvas & Custom Sidebar)
+├── package.json       # Bağımlılıklar ve scriptler
+├── README.md          # Proje dökümantasyonu
+└── server.js          # Express.js REST API backend sunucusu
+```
 
-## MySQL Kurulumu (Opsiyonel)
+---
 
-Eğer projeyi Dosya Sistemi yerine bir MySQL veritabanı ile kullanmak isterseniz:
+## 🚀 Kurulum ve Çalıştırma
 
-1. MySQL sunucunuzda yeni bir veritabanı oluşturun.
-2. `database/schema.sql` dosyasındaki SQL komutlarını çalıştırarak gerekli `pages` tablosunu oluşturun.
-3. `server.js` dosyası içindeki "MySQL Konfigürasyonu" (yorum satırlarıyla belirtilmiş alan) kısmını aktif ederek veritabanı bilgilerinizi girin. İlgili API yönlendirmelerini (Route) Dosya sistemi yerine MySQL sorgularına yönlendirebilirsiniz. (Bunun için `mysql2` paketini `npm install mysql2` ile projenize dahil etmelisiniz).
+Projeyi yerel makinenizde çalıştırmak için aşağıdaki adımları izleyin:
 
-## Dizin Yapısı
+### 1. Ön Gereksinimler
+- Bilgisayarınızda **Node.js** (v16 veya üzeri önerilir) yüklü olmalıdır.
 
-- `data/pages/`: Dosya sistemi kullanıldığında sayfaların `.json` olarak kaydedildiği klasör (Otomatik oluşturulur).
-- `database/`: Veritabanı şemalarını (`schema.sql`) içerir.
-- `public/`: Frontend tarafında sunulan HTML, CSS ve JavaScript dosyalarını barındırır.
-- `server.js`: API endpoint'lerini barındıran ana Node.js sunucu dosyasıdır.
+### 2. Projeyi İndirin ve Diziye Geçin
+```bash
+git clone <repo-adresi>
+cd BlockWeb
+```
+
+### 3. Bağımlılıkları Yükleyin
+Proje klasöründe terminali açarak gerekli backend paketlerini (express, cors vb.) kurun:
+```bash
+npm install
+```
+
+### 4. Sunucuyu Başlatın
+```bash
+npm start
+```
+*Not: Geliştirme aşamasında değişikliklerin anında yansıması için sunucuyu `npm run dev` komutuyla da başlatabilirsiniz.*
+
+### 5. Tarayıcıda Açın
+Uygulama başarıyla başlatıldığında tarayıcınızdan şu adrese gidin:
+```text
+http://localhost:3000
+```
+Yönetim panelinden **"Yeni Sayfa Oluştur"** butonuna basarak ilk sayfanızı oluşturun ve hemen tasarlamaya başlayın!
+
+---
+
+## 🛢️ MySQL Geçiş Kılavuzu (Opsiyonel)
+
+Sistemi JSON dosyaları yerine bir ilişkisel veritabanı (MySQL) üzerinde çalıştırmak isterseniz:
+1. `database/schema.sql` içerisindeki SQL kodunu çalıştırarak veritabanınızda `pages` tablosunu oluşturun.
+2. `npm install mysql2` komutuyla MySQL sürücüsünü projenize yükleyin.
+3. `server.js` dosyasının en üstünde yer alan ve yorum satırlarıyla belirtilmiş MySQL bağlantı ayarlarını ve API CRUD rotalarını (JSON tabanlı yolların yerine) aktif edin.
+
+---
+
+## 📄 Lisans
+Bu proje MIT lisansı altında lisanslanmıştır. GrapesJS ve Tailwind CSS açık kaynaklı kütüphanelerdir.

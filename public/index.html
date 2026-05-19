@@ -3,52 +3,90 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GrapesJS Sayfa Yöneticisi</title>
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Custom CSS -->
+    <title>BlockWeb - Sayfa Yöneticisi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
+    <!-- Toast Container -->
+    <div id="toast-container"></div>
+
+    <!-- Background decoration -->
+    <div class="bg-decoration">
+        <div class="bg-blob bg-blob-1"></div>
+        <div class="bg-blob bg-blob-2"></div>
+        <div class="bg-blob bg-blob-3"></div>
+    </div>
+
     <div class="dashboard-container">
         <!-- Header -->
         <header class="header">
             <div class="logo">
-                <i class="fa-solid fa-layer-group"></i>
-                <h1>Sayfa Yöneticisi</h1>
+                <div class="logo-icon">
+                    <i class="fa-solid fa-cubes"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>BlockWeb</h1>
+                    <span class="logo-subtitle">Görsel Sayfa Tasarım Aracı</span>
+                </div>
             </div>
-            <button id="new-page-btn" class="btn btn-primary">
-                <i class="fa-solid fa-plus"></i> Yeni Sayfa Ekle
+            <button id="new-page-btn" class="btn btn-primary btn-glow">
+                <i class="fa-solid fa-plus"></i> Yeni Sayfa Oluştur
             </button>
         </header>
 
+        <!-- Stats Row -->
+        <div class="stats-row" id="stats-row">
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fa-solid fa-file-lines"></i></div>
+                <div class="stat-info">
+                    <span class="stat-value" id="stat-total">0</span>
+                    <span class="stat-label">Toplam Sayfa</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fa-solid fa-clock-rotate-left"></i></div>
+                <div class="stat-info">
+                    <span class="stat-value" id="stat-recent">-</span>
+                    <span class="stat-label">Son Güncelleme</span>
+                </div>
+            </div>
+        </div>
+
         <!-- Pages List -->
         <main class="main-content">
+            <div class="section-header">
+                <h2><i class="fa-solid fa-layer-group"></i> Sayfalarım</h2>
+            </div>
             <div class="pages-grid" id="pages-list">
-                <!-- Sayfalar JS ile buraya yüklenecek -->
-                <div class="loading-state">Yükleniyor...</div>
+                <div class="loading-state">
+                    <div class="spinner"></div>
+                    <p>Sayfalar yükleniyor...</p>
+                </div>
             </div>
         </main>
     </div>
 
     <!-- Modal for New Page -->
-    <div class="modal" id="new-page-modal">
+    <div class="modal-overlay" id="new-page-modal">
         <div class="modal-content">
             <div class="modal-header">
-                <h2>Yeni Sayfa Oluştur</h2>
-                <button class="close-modal"><i class="fa-solid fa-xmark"></i></button>
+                <h2><i class="fa-solid fa-wand-magic-sparkles"></i> Yeni Sayfa Oluştur</h2>
+                <button class="close-modal" id="close-modal-btn"><i class="fa-solid fa-xmark"></i></button>
             </div>
             <div class="modal-body">
                 <div class="form-group">
                     <label for="page-name">Sayfa Adı</label>
-                    <input type="text" id="page-name" placeholder="Örn: Hakkımızda">
+                    <input type="text" id="page-name" placeholder="Örn: Ana Sayfa, Hakkımızda, İletişim..." autocomplete="off">
+                    <span class="form-hint">Bu isim sayfa listenizde görünecektir.</span>
                 </div>
             </div>
             <div class="modal-footer">
-                <button class="btn btn-outline close-modal">İptal</button>
-                <button class="btn btn-primary" id="create-page-btn">Oluştur</button>
+                <button class="btn btn-ghost close-modal-action">İptal</button>
+                <button class="btn btn-primary" id="create-page-btn">
+                    <i class="fa-solid fa-rocket"></i> Oluştur ve Düzenle
+                </button>
             </div>
         </div>
     </div>

@@ -3,77 +3,184 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GrapesJS Editör</title>
-    <!-- GrapesJS Core CSS -->
-    <link rel="stylesheet" href="https://unpkg.com/grapesjs/dist/css/grapes.min.css">
-    <!-- Custom CSS for Editor Page -->
-    <link rel="stylesheet" href="/css/style.css">
+    <title>BlockWeb Editör</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        body, html {
-            height: 100%;
-            margin: 0;
-            overflow: hidden; /* GrapesJS panelinin taşmasını önler */
-        }
-        #gjs {
-            height: 100vh !important;
-            border: none;
-        }
-        /* Topbar stili */
-        .editor-topbar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background-color: #444;
-            color: white;
-            padding: 10px 20px;
-            font-family: 'Inter', sans-serif;
-            height: 50px;
-            box-sizing: border-box;
-        }
-        .editor-topbar h2 {
-            margin: 0;
-            font-size: 16px;
-            font-weight: 500;
-        }
-        .topbar-actions .btn {
-            padding: 5px 15px;
-            font-size: 14px;
-            margin-left: 10px;
-            border-radius: 4px;
-        }
-    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- GrapesJS Core CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/grapesjs@0.21.13/dist/css/grapes.min.css">
+    <!-- Editor Theme CSS -->
+    <link rel="stylesheet" href="/css/editor.css">
 </head>
-<body>
-    
-    <!-- Özel Üst Bar (Opsiyonel ama UX için iyi) -->
+<body class="editor-page">
+
+    <!-- ── Topbar ── -->
     <div class="editor-topbar">
-        <div class="topbar-logo">
-            <h2><i class="fa-solid fa-pen-nib"></i> Sayfa Düzenleyici</h2>
-        </div>
-        <div class="topbar-actions">
-            <button id="btn-back" class="btn btn-outline" style="border-color: #fff; color: #fff;">
-                <i class="fa-solid fa-arrow-left"></i> Panoya Dön
+        <div class="topbar-left">
+            <button id="btn-back" class="tb-btn tb-btn-back" title="Panoya Dön">
+                <i class="fa-solid fa-arrow-left"></i>
             </button>
-            <button id="btn-save" class="btn btn-primary">
-                <i class="fa-solid fa-save"></i> Değişiklikleri Kaydet
+            <div class="topbar-divider"></div>
+            <div class="topbar-logo">
+                <i class="fa-solid fa-cubes"></i> BlockWeb
+            </div>
+            <div class="topbar-divider"></div>
+            <span class="topbar-page-name" id="page-name-display">Yükleniyor...</span>
+        </div>
+
+        <div class="topbar-center">
+            <button id="btn-undo" class="tb-btn tb-btn-icon" title="Geri Al (Ctrl+Z)">
+                <i class="fa-solid fa-rotate-left"></i>
+            </button>
+            <button id="btn-redo" class="tb-btn tb-btn-icon" title="İleri Al (Ctrl+Y)">
+                <i class="fa-solid fa-rotate-right"></i>
+            </button>
+            <div class="topbar-divider"></div>
+            <div class="device-btns" style="display:flex;gap:2px;">
+                <button class="tb-btn tb-btn-icon device-btn active" data-device="Desktop" title="Masaüstü">
+                    <i class="fa-solid fa-desktop"></i>
+                </button>
+                <button class="tb-btn tb-btn-icon device-btn" data-device="Tablet" title="Tablet">
+                    <i class="fa-solid fa-tablet-screen-button"></i>
+                </button>
+                <button class="tb-btn tb-btn-icon device-btn" data-device="Mobile portrait" title="Mobil">
+                    <i class="fa-solid fa-mobile-screen-button"></i>
+                </button>
+            </div>
+        </div>
+
+        <div class="topbar-right">
+            <button id="btn-preview" class="tb-btn" title="Önizleme">
+                <i class="fa-solid fa-eye"></i> Önizle
+            </button>
+            <button id="btn-code" class="tb-btn" title="Kodu Gör">
+                <i class="fa-solid fa-code"></i> Kod
+            </button>
+            <button id="btn-save" class="tb-btn tb-btn-primary" title="Kaydet (Ctrl+S)">
+                <i class="fa-solid fa-cloud-arrow-up"></i> Kaydet
             </button>
         </div>
     </div>
 
-    <!-- GrapesJS Ana Konteyner -->
-    <div id="gjs">
-        <h1>Hoş Geldiniz</h1>
-        <p>Sağdaki blok panelinden sürükle bırak yaparak sayfanızı tasarlayın.</p>
+    <!-- ── Editor Main Container ── -->
+    <div class="editor-main-container">
+        <!-- GrapesJS Canvas Container -->
+        <div class="canvas-container">
+            <div id="gjs"></div>
+        </div>
+
+        <!-- Right Sidebar -->
+        <aside class="editor-sidebar">
+            <!-- Sidebar Navigation Tabs -->
+            <div class="sidebar-tabs">
+                <button class="sidebar-tab active" data-tab="blocks" title="Blok Kütüphanesi">
+                    <i class="fa-solid fa-cubes"></i>
+                    <span>Bloklar</span>
+                </button>
+                <button class="sidebar-tab" data-tab="styles" title="Stil Düzenleyici">
+                    <i class="fa-solid fa-palette"></i>
+                    <span>Stil</span>
+                </button>
+                <button class="sidebar-tab" data-tab="traits" title="Bileşen Ayarları">
+                    <i class="fa-solid fa-sliders"></i>
+                    <span>Ayarlar</span>
+                </button>
+                <button class="sidebar-tab" data-tab="layers" title="Katmanlar">
+                    <i class="fa-solid fa-layer-group"></i>
+                    <span>Katmanlar</span>
+                </button>
+            </div>
+
+            <!-- Sidebar Content Panels -->
+            <div class="sidebar-content">
+                <!-- Blocks Panel -->
+                <div class="sidebar-panel active" id="blocks-panel">
+                    <div class="panel-header">
+                        <h4><i class="fa-solid fa-cubes"></i> Tasarım Blokları</h4>
+                    </div>
+                    <div id="blocks-container"></div>
+                </div>
+
+                <!-- Styles Panel -->
+                <div class="sidebar-panel" id="styles-panel">
+                    <div class="panel-header">
+                        <h4><i class="fa-solid fa-palette"></i> Stil Düzenleyici</h4>
+                    </div>
+                    <div id="selectors-container"></div>
+                    <div id="styles-container"></div>
+                </div>
+
+                <!-- Traits (Settings) Panel -->
+                <div class="sidebar-panel" id="traits-panel">
+                    <div class="panel-header">
+                        <h4><i class="fa-solid fa-sliders"></i> Bileşen Ayarları</h4>
+                    </div>
+                    <div id="traits-container"></div>
+                </div>
+
+                <!-- Layers Panel -->
+                <div class="sidebar-panel" id="layers-panel">
+                    <div class="panel-header">
+                        <h4><i class="fa-solid fa-layer-group"></i> Katman Yöneticisi</h4>
+                    </div>
+                    <div id="layers-container"></div>
+                </div>
+            </div>
+        </aside>
     </div>
 
-    <!-- GrapesJS Core JS -->
-    <script src="https://unpkg.com/grapesjs"></script>
-    <!-- GrapesJS Temel Bloklar Eklentisi (Basic Blocks) -->
-    <script src="https://unpkg.com/grapesjs-blocks-basic"></script>
-    
-    <!-- Custom Editor Init Script -->
+    <!-- ── Code Export Modal ── -->
+    <div class="code-modal-overlay" id="code-modal">
+        <div class="code-modal">
+            <div class="code-modal-header">
+                <h3><i class="fa-solid fa-code"></i> Sayfa Kodları</h3>
+                <button class="tb-btn tb-btn-icon" id="close-code-modal"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="code-modal-tabs">
+                <button class="code-tab active" data-tab="html">HTML</button>
+                <button class="code-tab" data-tab="css">CSS</button>
+                <button class="code-tab" data-tab="full">Tam Sayfa</button>
+            </div>
+            <div class="code-modal-body">
+                <div class="code-content active" id="code-html">
+                    <pre id="code-html-pre"></pre>
+                </div>
+                <div class="code-content" id="code-css">
+                    <pre id="code-css-pre"></pre>
+                </div>
+                <div class="code-content" id="code-full">
+                    <pre id="code-full-pre"></pre>
+                </div>
+            </div>
+            <div class="code-modal-footer">
+                <span class="info-text"><i class="fa-solid fa-circle-info"></i> Kodu kopyalayarak kendi projenizde kullanabilirsiniz.</span>
+                <div class="code-footer-btns">
+                    <button class="tb-btn" id="btn-copy-code"><i class="fa-regular fa-copy"></i> Kopyala</button>
+                    <button class="tb-btn" id="btn-download-code"><i class="fa-solid fa-download"></i> İndir (.html)</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ── Preview Modal ── -->
+    <div class="preview-overlay" id="preview-modal">
+        <div class="preview-topbar">
+            <h3><i class="fa-solid fa-eye"></i> Sayfa Önizlemesi</h3>
+            <button class="tb-btn" id="close-preview"><i class="fa-solid fa-xmark"></i> Kapat</button>
+        </div>
+        <iframe class="preview-frame" id="preview-frame"></iframe>
+    </div>
+
+    <!-- ── Editor Toast Container ── -->
+    <div class="editor-toast-container" id="editor-toast-container"></div>
+
+    <!-- ── GrapesJS Core JS ── -->
+    <script src="https://unpkg.com/grapesjs@0.21.13"></script>
+    <!-- GrapesJS Basic Blocks Plugin -->
+    <script src="https://unpkg.com/grapesjs-blocks-basic@1.0.2"></script>
+
+    <!-- ── Editor Script ── -->
     <script src="/js/editor.js"></script>
 </body>
 </html>

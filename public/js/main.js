@@ -2,9 +2,37 @@ document.addEventListener('DOMContentLoaded', () => {
     const pagesList = document.getElementById('pages-list');
     const newPageBtn = document.getElementById('new-page-btn');
     const modal = document.getElementById('new-page-modal');
-    const closeBtns = document.querySelectorAll('.close-modal');
+    const closeBtns = document.querySelectorAll('.close-modal, .close-modal-action');
     const createBtn = document.getElementById('create-page-btn');
     const pageNameInput = document.getElementById('page-name');
+
+    // ── Toast Bildirim Fonksiyonu ──
+    function showToast(message, type = 'success') {
+        const container = document.getElementById('toast-container');
+        if (!container) return;
+
+        const toast = document.createElement('div');
+        toast.className = `toast toast-${type}`;
+        
+        let icon = 'fa-circle-check';
+        if (type === 'error') icon = 'fa-circle-xmark';
+        if (type === 'info') icon = 'fa-circle-info';
+
+        toast.innerHTML = `
+            <i class="toast-icon fa-solid ${icon}"></i>
+            <span>${message}</span>
+        `;
+        
+        container.appendChild(toast);
+
+        // 3 saniye sonra toast'u kaldır
+        setTimeout(() => {
+            toast.classList.add('removing');
+            toast.addEventListener('animationend', () => {
+                toast.remove();
+            });
+        }, 3000);
+    }
 
     // Sayfaları Yükle
     async function loadPages() {
@@ -12,10 +40,34 @@ document.addEventListener('DOMContentLoaded', () => {
             const response = await fetch('/api/pages');
             const pages = await response.json();
             
+            // İstatistikleri Güncelle
+            const totalStatEl = document.getElementById('stat-total');
+            const recentStatEl = document.getElementById('stat-recent');
+            
+            if (totalStatEl) totalStatEl.textContent = pages.length;
+            
+            if (recentStatEl) {
+                if (pages.length > 0) {
+                    const latestPage = pages[0]; // API son güncellenene göre sıralı dönüyor
+                    const latestDate = new Date(latestPage.updatedAt).toLocaleDateString('tr-TR', {
+                        day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'
+                    });
+                    recentStatEl.textContent = latestDate;
+                } else {
+                    recentStatEl.textContent = '-';
+                }
+            }
+
             pagesList.innerHTML = ''; // Temizle
 
             if (pages.length === 0) {
-                pagesList.innerHTML = '<div class="loading-state">Henüz hiç sayfa oluşturulmamış. Yeni bir sayfa ekleyerek başlayın.</div>';
+                pagesList.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-icon"><i class="fa-solid fa-folder-open"></i></div>
+                        <h3>Henüz Sayfa Yok</h3>
+                        <p>Henüz hiç sayfa oluşturulmamış. Yeni bir sayfa ekleyerek başlayın.</p>
+                    </div>
+                `;
                 return;
             }
 
@@ -27,7 +79,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 const card = document.createElement('div');
                 card.className = 'page-card';
                 card.innerHTML = `
-                    <h3>${page.name}</h3>
+                    <div class="page-card-header">
+                        <div class="page-card-icon"><i class="fa-solid fa-file-code"></i></div>
+                        <h3>${page.name}</h3>
+                    </div>
                     <div class="page-meta">
                         <i class="fa-regular fa-clock"></i> Son güncelleme: ${date}
                     </div>
@@ -44,7 +99,8 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         } catch (error) {
             console.error('Sayfalar yüklenirken hata oluştu:', error);
-            pagesList.innerHTML = '<div class="loading-state" style="color: red;">Sayfalar yüklenemedi. Lütfen sunucu bağlantısını kontrol edin.</div>';
+            pagesList.innerHTML = '<div class="loading-state" style="color: #F87171;">Sayfalar yüklenemedi. Lütfen sunucu bağlantısını kontrol edin.</div>';
+            showToast('Sayfalar yüklenirken sunucu hatası oluştu!', 'error');
         }
     }
 
@@ -65,7 +121,7 @@ document.addEventListener('DOMContentLoaded', () => {
     createBtn.addEventListener('click', async () => {
         const name = pageNameInput.value.trim();
         if (!name) {
-            alert('Lütfen bir sayfa adı girin.');
+            showToast('Lütfen geçerli bir sayfa adı girin.', 'error');
             return;
         }
 
@@ -81,17 +137,20 @@ document.addEventListener('DOMContentLoaded', () => {
 
             if (response.ok) {
                 const newPage = await response.json();
-                window.location.href = `/editor/${newPage.id}`; // Direkt editöre yönlendir
+                showToast('Sayfa başarıyla oluşturuldu! Yönlendiriliyorsunuz...', 'success');
+                setTimeout(() => {
+                    window.location.href = `/editor/${newPage.id}`; // Direkt editöre yönlendir
+                }, 1000);
             } else {
                 const err = await response.json();
-                alert(err.error || 'Bir hata oluştu.');
+                showToast(err.error || 'Bir hata oluştu.', 'error');
             }
         } catch (error) {
             console.error('Sayfa oluşturma hatası:', error);
-            alert('Sunucuya bağlanılamadı.');
+            showToast('Sunucuya bağlanılamadı.', 'error');
         } finally {
             createBtn.disabled = false;
-            createBtn.innerHTML = 'Oluştur';
+            createBtn.innerHTML = '<i class="fa-solid fa-rocket"></i> Oluştur ve Düzenle';
         }
     });
 
@@ -107,13 +166,14 @@ document.addEventListener('DOMContentLoaded', () => {
             });
 
             if (response.ok) {
+                showToast('Sayfa başarıyla silindi.', 'success');
                 loadPages(); // Listeyi yenile
             } else {
-                alert('Sayfa silinemedi.');
+                showToast('Sayfa silinemedi.', 'error');
             }
         } catch (error) {
             console.error('Silme hatası:', error);
-            alert('Sunucuya bağlanılamadı.');
+            showToast('Sunucuya bağlanılamadı.', 'error');
         }
     };
 
